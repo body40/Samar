@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b1019">
+  <meta name="description" content="رسالة رومانسية خاصة لسمر">
+  <title>لسمر ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <audio id="backgroundMusic" src="assets/song.mp3" preload="auto" loop></audio>
+
+  <button id="soundToggle" class="sound-toggle is-hidden" type="button" aria-label="كتم الصوت" title="كتم الصوت">
+    <span class="sound-on" aria-hidden="true">🔊</span><span class="sound-off" aria-hidden="true">🔇</span>
+  </button>
+
+  <main>
+    <section id="lockScreen" class="screen lock-screen" aria-labelledby="lockTitle">
+      <div class="ambient-glow glow-one"></div><div class="ambient-glow glow-two"></div>
+      <div id="floatingHearts" class="floating-hearts" aria-hidden="true"></div>
+      <div class="lock-card">
+        <p class="eyebrow">رسالة خاصة جدًا</p>
+        <div id="lockIcon" class="lock-icon" aria-hidden="true">
+          <span class="lock-shackle"></span><span class="lock-body">♥</span>
+        </div>
+        <h1 id="lockTitle">مفتاح الحكاية</h1>
+        <p class="lock-hint">اكتبي الرمز المكوّن من ٦ أرقام</p>
+        <div id="pinDots" class="pin-dots" aria-label="لم يتم إدخال أي رقم">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p id="lockError" class="lock-error" role="alert" aria-live="assertive"></p>
+        <div id="keypad" class="keypad" aria-label="لوحة إدخال الرمز">
+          <button type="button" data-digit="1">١</button><button type="button" data-digit="2">٢</button><button type="button" data-digit="3">٣</button>
+          <button type="button" data-digit="4">٤</button><button type="button" data-digit="5">٥</button><button type="button" data-digit="6">٦</button>
+          <button type="button" data-digit="7">٧</button><button type="button" data-digit="8">٨</button><button type="button" data-digit="9">٩</button>
+          <span class="keypad-spacer"></span><button type="button" data-digit="0">٠</button><button type="button" class="delete-key" data-action="delete" aria-label="حذف آخر رقم">⌫</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="letterScreen" class="screen letter-screen is-hidden" aria-labelledby="letterTitle">
+      <div class="paper-light"></div>
+      <article class="letter-frame">
+        <span class="corner-flower top-right" aria-hidden="true">❀</span><span class="corner-flower bottom-left" aria-hidden="true">❀</span>
+        <p class="letter-kicker">من قلبي...</p>
+        <h2 id="letterTitle" class="sr-only">رسالة لسمر</h2>
+        <div class="letter-text-wrap"><div id="typedLetter" class="letter-text"></div><span id="typingCursor" class="typing-cursor" aria-hidden="true"></span></div>
+        <button id="enterMindButton" class="mind-button is-hidden" type="button">ادخلي عقلي 🧠❤️</button>
+      </article>
+    </section>
+
+    <section id="chatScreen" class="screen chat-screen is-hidden" aria-labelledby="chatName">
+      <div class="chat-shell">
+        <header class="chat-header">
+          <div class="profile-wrap">
+            <!-- غيّر صورة البروفايل باستبدال assets/profile.jpg -->
+            <img id="profileImage" src="assets/profile.jpg" alt="صورة سمر">
+            <span id="profileFallback" class="profile-fallback" aria-hidden="true">س</span>
+          </div>
+          <div class="chat-person"><h2 id="chatName">سمر ❤️</h2><p><span class="online-dot"></span>متصلة الآن</p></div>
+        </header>
+        <div id="chatMessages" class="chat-messages" aria-live="polite" aria-label="المحادثة">
+          <div class="chat-date">اليوم</div>
+        </div>
+        <div id="typingIndicator" class="typing-indicator is-hidden"><span></span><span></span><span></span><small>تكتب...</small></div>
+        <div id="whatsappArea" class="whatsapp-area is-hidden">
+          <button id="whatsappButton" type="button" class="whatsapp-button">
+            <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 3a12.6 12.6 0 0 0-10.8 19L3.5 28.5l6.7-1.7A12.8 12.8 0 1 0 16 3Zm0 22.8c-2 0-4-.6-5.6-1.6l-.4-.2-4 .9 1.1-3.8-.3-.4A10.1 10.1 0 1 1 16 25.8Zm5.6-7.5c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.3 8.3 0 0 1-4.1-3.6c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.6-.5-.8-.5h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.9c.2.2 2.7 4 6.4 5.6 2.4 1 3.3 1.1 4.5.9.7-.1 1.8-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.2-.3-.4-.4-.7-.5Z"/></svg>
+            <span>ردي عليا على واتساب ❤️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
